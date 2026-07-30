@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Yamin × Sadika — Forever Mode ❤️</title>
+<style>
+:root{
+  --pink:#ff4f87;--pink2:#ff7eb3;--red:#ff315f;--dark:#160914;
+  --glass:rgba(255,255,255,.11);--line:rgba(255,255,255,.18);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:Arial,Helvetica,sans-serif;background:radial-gradient(circle at top,#45152e 0,#180916 45%,#09040a 100%);
+  color:#fff;overflow-x:hidden;min-height:100vh
+}
+button{font:inherit}
+#hearts{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:20}
+.heart{position:absolute;bottom:-40px;animation:float 7s linear forwards;opacity:.8}
+@keyframes float{to{transform:translateY(-110vh) rotate(360deg);opacity:0}}
+#lock{
+  position:fixed;inset:0;z-index:50;display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,#571b3d,#10050d 70%);padding:20px;transition:.8s
+}
+.lockbox{
+  width:min(420px,100%);text-align:center;padding:35px 25px;border:1px solid var(--line);
+  border-radius:30px;background:rgba(255,255,255,.08);backdrop-filter:blur(18px);
+  box-shadow:0 25px 80px rgba(0,0,0,.45)
+}
+.lock-icon{font-size:55px;margin-bottom:15px}
+.lockbox h1{font-size:28px;margin-bottom:8px}
+.lockbox p{opacity:.75;line-height:1.6}
+input{
+  width:100%;padding:15px;border:1px solid var(--line);border-radius:15px;background:rgba(0,0,0,.25);
+  color:white;text-align:center;outline:none;margin:20px 0 10px;font-size:18px
+}
+.btn{
+  border:0;border-radius:999px;padding:14px 24px;background:linear-gradient(135deg,var(--pink),var(--red));
+  color:white;font-weight:bold;cursor:pointer;box-shadow:0 10px 30px rgba(255,49,95,.25);transition:.25s
+}
+.btn:hover{transform:translateY(-3px) scale(1.02)}
+#wrong{height:22px;color:#ff9fba;font-size:13px}
+#app{display:none}
+nav{
+  position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:15;
+  width:min(650px,92%);display:flex;justify-content:space-around;gap:5px;
+  padding:9px;background:rgba(20,5,15,.62);backdrop-filter:blur(15px);border:1px solid var(--line);
+  border-radius:999px
+}
+nav a{color:#fff;text-decoration:none;font-size:12px;opacity:.8;padding:7px 9px}
+nav a:hover{opacity:1}
+section{min-height:100vh;padding:100px 20px 70px;display:flex;align-items:center;justify-content:center;position:relative}
+.container{width:min(900px,100%);text-align:center}
+.badge{display:inline-block;padding:8px 14px;border:1px solid var(--line);border-radius:999px;background:var(--glass);font-size:12px;margin-bottom:18px}
+h1{font-size:clamp(42px,10vw,90px);line-height:.95;margin-bottom:20px}
+h2{font-size:clamp(30px,6vw,55px);margin-bottom:18px}
+h3{font-size:24px;margin-bottom:10px}
+p{line-height:1.8;color:rgba(255,255,255,.8)}
+.gradient{background:linear-gradient(90deg,#fff,var(--pink2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
+.card{
+  padding:28px;border:1px solid var(--line);border-radius:28px;background:var(--glass);
+  backdrop-filter:blur(16px);box-shadow:0 20px 60px rgba(0,0,0,.25);margin:20px auto
+}
+.bigheart{font-size:90px;animation:pulse 1.5s infinite}
+@keyframes pulse{50%{transform:scale(1.12)}}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:15px;margin-top:25px}
+.mini{padding:22px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid var(--line);text-align:left}
+.mini b{display:block;margin-bottom:8px;color:#ff9fba}
+.status{font-size:18px;margin:15px 0}
+.bar{height:12px;background:rgba(255,255,255,.1);border-radius:20px;overflow:hidden;margin:12px 0}
+.bar span{display:block;height:100%;width:99.99%;background:linear-gradient(90deg,var(--pink),#fff,var(--red));animation:shine 2s infinite}
+@keyframes shine{50%{filter:brightness(1.5)}}
+.choice{display:block;width:100%;margin:10px 0;padding:15px;border:1px solid var(--line);border-radius:16px;background:rgba(255,255,255,.06);color:#fff;cursor:pointer;text-align:left}
+.choice:hover{background:rgba(255,79,135,.2)}
+.result{min-height:35px;color:#ffb5ca;margin-top:15px;font-weight:bold}
+.phone{
+  width:min(330px,100%);margin:25px auto;padding:18px;border-radius:35px;background:#080808;border:5px solid #333;
+  box-shadow:0 20px 70px rgba(0,0,0,.5)
+}
+.screen{background:linear-gradient(160deg,#321225,#110810);border-radius:25px;padding:25px 15px;min-height:420px}
+.notif{background:rgba(255,255,255,.12);border-radius:18px;padding:16px;text-align:left;margin-top:30px}
+.rose{
+  font-size:45px;display:inline-flex;width:80px;height:80px;align-items:center;justify-content:center;
+  border-radius:50%;background:rgba(255,255,255,.07);cursor:pointer;transition:.3s;margin:8px
+}
+.rose:hover{transform:scale(1.15) rotate(8deg)}
+#roseMessage{min-height:45px;color:#ffb5ca;margin-top:15px}
+.timeline{border-left:2px solid var(--pink);text-align:left;margin:30px auto;padding-left:25px;max-width:650px}
+.event{margin-bottom:25px;position:relative}
+.event:before{content:"";position:absolute;left:-34px;top:4px;width:14px;height:14px;background:var(--pink);border-radius:50%;box-shadow:0 0 20px var(--pink)}
+.event span{color:#ff9fba;font-weight:bold}
+#proposal .card{max-width:700px}
+#reject{position:relative}
+#final{background:radial-gradient(circle at center,#541832 0,#180914 55%,#080308 100%)}
+.finalButtons{display:flex;justify-content:center;gap:15px;flex-wrap:wrap;margin-top:25px}
+#finalResult{min-height:100px;margin-top:30px;font-size:22px;line-height:1.7}
+footer{padding:35px 20px;text-align:center;color:#aaa;border-top:1px solid var(--line)}
+.small{font-size:13px;color:#aaa}
+.hidden{display:none}
+@media(max-width:600px){nav a{font-size:10px;padding:6px 4px}section{padding-top:90px}.card{padding:22px}}
+</style>
+</head>
+<body>
+
+<div id="hearts"></div>
+
+<div id="lock">
+  <div class="lockbox">
+    <div class="lock-icon">🔐</div>
+    <h1>Sadika.exe</h1>
+    <p>This website is classified as a <b>Yamin-only love project</b>.<br>Enter the secret password to continue.</p>
+    <input id="password" type="password" placeholder="Hint: Yamin ❤️ Sadika">
+    <button class="btn" onclick="unlock()">UNLOCK MY HEART ❤️</button>
+    <div id="wrong"></div>
+  </div>
+</div>
+
+<div id="app">
+<nav>
+  <a href="#home">HOME</a>
+  <a href="#diagnosis">YAMIN.EXE</a>
+  <a href="#date">DATE</a>
+  <a href="#dua">DUA</a>
+  <a href="#final">FOREVER</a>
+</nav>
+
+<section id="home">
+  <div class="container">
+    <div class="badge">💌 GIRLFRIEND'S DAY — CLASSIFIED LOVE FILE</div>
+    <div class="bigheart">❤️</div>
+    <h1>Hey, <span class="gradient">Sadika.</span></h1>
+    <p style="font-size:20px">Welcome to the one place where Yamin has officially lost all control over his heart.</p>
+    <div class="card">
+      <p>⚠️ <b>WARNING:</b> This website contains excessive amounts of love, random Yamin nonsense, future plans, emotional damage and one very serious person who loves you way too much. 😂🥹❤️</p>
+    </div>
+    <button class="btn" onclick="document.querySelector('#diagnosis').scrollIntoView()">ENTER YAMIN'S WORLD ✨</button>
+  </div>
+</section>
+
+<section id="diagnosis">
+<div class="container">
+  <div class="badge">TOP SECRET — YAMIN'S CASE FILE 🕵️</div>
+  <h2>YAMIN.EXE <span class="gradient">DIAGNOSIS</span></h2>
+  <div class="card">
+    <div class="status">❤️ Love Level: <b>99.99%</b></div>
+    <div class="bar"><span></span></div>
+    <div class="grid">
+      <div class="mini"><b>Patient</b>Yamin</div>
+      <div class="mini"><b>Main Problem</b>Sadika 😭</div>
+      <div class="mini"><b>Treatment</b>Talk to Sadika</div>
+      <div class="mini"><b>Emergency Medicine</b>One “Jaan” from Sadika</div>
+      <div class="mini"><b>Side Effect</b>Smiling at the phone like an idiot 😂</div>
+      <div class="mini"><b>Recovery</b>Impossible. Permanent condition.</div>
+    </div>
+    <p style="margin-top:25px"><b>Doctor's final opinion:</b><br>Ei cheler ar kono treatment nai. Sadika-kei lifetime prescription deya holo. 💊❤️</p>
+  </div>
+</div>
+</section>
+
+<section id="quiz">
+<div class="container">
+  <div class="badge">🎮 YAMIN SURVIVAL TEST</div>
+  <h2>Can You Survive <span class="gradient">Yamin's Love?</span></h2>
+  <div class="card">
+    <h3>Sadika says: “Accha jao.” 😒</h3>
+    <button class="choice" onclick="quiz('wrong')">A. Yamin will actually leave.</button>
+    <button class="choice" onclick="quiz('wrong')">B. Yamin will say “Okay” and disappear.</button>
+    <button class="choice" onclick="quiz('right')">C. 5 minutes later: “Jaan rag korso?” 🥹</button>
+    <button class="choice" onclick="quiz('right')">D. 27 messages + 3 sorry + 1 “shonaaa” 😂</button>
+    <div id="quizResult" class="result"></div>
+  </div>
+</div>
+</section>
+
+<section id="notification">
+<div class="container">
+  <div class="badge">📱 LIVE NOTIFICATION TEST</div>
+  <h2>Send Yamin a <span class="gradient">Message</span></h2>
+  <div class="phone">
+    <div class="screen">
+      <div class="small">Yamin's iPhone • Now</div>
+      <div class="notif" id="notif">
+        <b>Sadika ❤️</b><br>
+        <span id="notifText">No new notifications…</span>
+      </div>
+      <button class="btn" style="margin-top:35px" onclick="sendNotif()">SEND “JAAN” 💌</button>
+    </div>
+  </div>
+  <p id="notifResult"></p>
+</div>
+</section>
+
+<section id="roses">
+<div class="container">
+  <div class="badge">🌹 SECRET ROSE GARDEN</div>
+  <h2>Pick a Rose for <span class="gradient">Yamin</span></h2>
+  <p>Every rose hides a tiny confession. Click them. 👀</p>
+  <div class="card">
+    <span class="rose" onclick="rose(0)">🌹</span>
+    <span class="rose" onclick="rose(1)">🌷</span>
+    <span class="rose" onclick="rose(2)">🌹</span>
+    <span class="rose" onclick="rose(3)">🌷</span>
+    <span class="rose" onclick="rose(4)">🌹</span>
+    <div id="roseMessage">Choose one… 🥹</div>
+  </div>
+</div>
+</section>
+
+<section id="date">
+<div class="container">
+  <div class="badge">🍟 DATE SIMULATOR 3000</div>
+  <h2>Yamin Wants a <span class="gradient">Date With You</span></h2>
+  <div class="card">
+    <p>Choose your perfect Yamin × Sadika date:</p>
+    <div class="grid">
+      <button class="choice" onclick="datePick('🍟 Food Date','Eat something delicious, argue over the last bite, then pretend you were not hungry. 😂')">🍟 Food Date</button>
+      <button class="choice" onclick="datePick('🌅 Sunset Date','Sit together, watch the sky, and let Yamin say “Jaan, aro ektu thaki na…” 🥹')">🌅 Sunset Date</button>
+      <button class="choice" onclick="datePick('📸 Photo Date','Take 500 photos, keep 7, delete 493, then say “next time aro tulbo.” 😂')">📸 Photo Date</button>
+      <button class="choice" onclick="datePick('🫂 No-Plan Date','No destination. Just you, Yamin, and a very long conversation.')">🫂 No-Plan Date</button>
+    </div>
+    <div id="dateResult" class="result"></div>
+  </div>
+</div>
+</section>
+
+<section id="timeline">
+<div class="container">
+  <div class="badge">🗺️ THE FUTURE MAP</div>
+  <h2>Yamin × Sadika — <span class="gradient">Our Story</span></h2>
+  <div class="timeline">
+    <div class="event"><span>CHAPTER 01 — THE BEGINNING</span><p>Ekjon random manush chilo… tarpor shei manush-ta Yamin-er life-er most important person hoye gelo. ❤️</p></div>
+    <div class="event"><span>CHAPTER 02 — THE LOVE</span><p>Kotha bolte bolte kokhon je eto bhalobasha hoye gelo, keu bujhte parlo na. 🥹</p></div>
+    <div class="event"><span>CHAPTER 03 — THE DATES</span><p>Yamin finally gets to take his favourite person on dates. And one date will never be enough. 🍟🌹</p></div>
+    <div class="event"><span>CHAPTER 04 — THE DUA</span><p>Allah jeno amader ei shomporko-ke halal kore shundor ekta porinoti den. 🤲🏻</p></div>
+    <div class="event"><span>CHAPTER 05 — IN SHA ALLAH</span><p>Girlfriend's Day → Future Wife's Day. One day, In Sha Allah. 💍🤍</p></div>
+  </div>
+</div>
+</section>
+
+<section id="letter">
+<div class="container">
+  <div class="badge">💌 A MESSAGE FROM YAMIN</div>
+  <h2>To My <span class="gradient">Jaan</span></h2>
+  <div class="card" style="text-align:left">
+    <p>
+      Tui chara to keu nai e amar… 🥹❤️<br><br>
+      Rag holeo tui, oviman holeo tui, amar khushi holeo tui, amar mon kharap holeo tui.
+      Amar kono kotha bolar thakle tui, abar kono kotha na thakleo chupchap tor sathei thakte iccha kore.
+      Amar moner moddhe joto chinta, joto kosto, joto oviman—shob kichur shesh thikana jeno tui.
+      Jani na kno tor kache ashle eto shanti pai, jani na kno tor sathe kotha bollei amar mon ta eto halka hoye jay…
+      kintu ekta kotha ami khub bhalo kore jani—amar shobcheye kharap din eo tor ekta message amar mukhe hashi ene dite pare.
+      Tor nam er ekta notification screen-e uthlei amar mon ta emni emni furfure hoye jay jaan… 🥹💗
+      <br><br>
+      Tui amar kache shudhu amar girlfriend na… tui amar comfort, amar shanti, amar safe place, amar mon bhalo korar manush.
+      Tui amar shei ekjon, jar sathe rag koreo beshikkhon thakte pari na, oviman koreo dure thakte pari na.
+      Jotoi boli “jao, kotha bolbo na”, moner bhitore shudhu ekta kothai ghurte thake—“tui amar sathe abar kotha bol na jaan.” 🥺❤️
+      <br><br>
+      Yamin toke onek bhalobashe, Sadika. Hoyto shob shomoy thik vabe bujhate pare na,
+      hoyto majhe majhe paglamo kore, rag kore, oviman kore… kintu moner ekdom gobhir jaygay tui achish.
+      Toke chara kichu bhalo lage na—eta kono dialogue na, eta Yamin-er daily life-er ekta serious problem. 😂❤️
+      <br><br>
+      Ami chai tor sathe aro onek date korte, aro onek memory banate, tor sathe hajar bar hashi-te,
+      rag korte, abar nijerai rag bhangate. Ami chai ekdin pichone fire dekhe bolte pari—
+      “Alhamdulillah, amra eto dur eshechi.” 🥹🤍
+    </p>
+  </div>
+</div>
+</section>
+
+<section id="dua">
+<div class="container">
+  <div class="badge">🤲🏻 A LITTLE DUA FOR US</div>
+  <h2>Ya <span class="gradient">Allah…</span></h2>
+  <div class="card">
+    <p style="font-size:19px">
+      Yamin Sadika-ke onek bhalobashe.<br>
+      Tumi tader moner kotha jano, tader shopno jano.<br><br>
+      Jodi ei bhalobasha tader jonno khairer hoy,<br>
+      tahole ei shomporkoke halal kore dao.<br><br>
+      Tader majher rag, oviman, vul-bujhabujhi shob dure kore dao.<br><br>
+      Ekdin jeno tara pichone fire dekhe bolte pare—<br><br>
+      <b>“Alhamdulillah… Allah amader ek kore diyechen.”</b> 🤍💍
+    </p>
+    <button class="btn" onclick="dua()">AMEEN 🤲🏻</button>
+    <div id="duaResult" class="result"></div>
+  </div>
+</div>
+</section>
+
+<section id="proposal">
+<div class="container">
+  <div class="badge">📝 OFFICIAL APPLICATION</div>
+  <h2>Future Husband <span class="gradient">Application</span></h2>
+  <div class="card">
+    <p><b>Applicant:</b> Yamin</p>
+    <p><b>Position:</b> Sadika's Husband 💍</p>
+    <br>
+    <p style="text-align:left">
+      ☑ Loves Sadika<br>
+      ☑ Misses Sadika<br>
+      ☑ Can't stay angry at Sadika<br>
+      ☑ Wants to take Sadika on dates<br>
+      ☑ Wants to annoy Sadika forever 😂<br>
+      ☑ Will still call her “jaan” after marriage<br>
+      ☑ Wants to make dua for her<br>
+      ☑ Wants to choose her again and again
+    </p>
+    <br>
+    <p><b>Final requirement:</b> Sadika must approve the application. 👀</p>
+    <div class="finalButtons">
+      <button class="btn" onclick="approve()">ACCEPT APPLICATION ❤️</button>
+      <button class="btn" id="reject" onclick="rejectApp()">REJECT 💀</button>
+    </div>
+    <div id="appResult" class="result"></div>
+  </div>
+</div>
+</section>
+
+<section id="final">
+<div class="container">
+  <div class="badge">🔓 FINAL LEVEL UNLOCKED</div>
+  <h2>One Last <span class="gradient">Question…</span></h2>
+  <div class="card">
+    <p style="font-size:22px">Sadika, will you stay with Yamin?</p>
+    <div class="finalButtons">
+      <button class="btn" onclick="forever('yes')">YES ❤️</button>
+      <button class="btn" onclick="forever('always')">ALWAYS ❤️‍🔥</button>
+    </div>
+    <div id="finalResult"></div>
+  </div>
+</div>
+</section>
+
+<footer>
+  Made with too much love by <b>Yamin</b> for <b>Sadika</b> ❤️<br>
+  <span class="small">Girlfriend's Day Special • Yamin.exe → Forever Mode • In Sha Allah 🤲🏻💍</span>
+</footer>
+</div>
+
+<script>
+const hearts=document.getElementById('hearts');
+function makeHeart(){
+  const h=document.createElement('span');h.className='heart';
+  h.textContent=['❤️','💗','💖','💕','🥹','✨'][Math.floor(Math.random()*6)];
+  h.style.left=Math.random()*100+'%';h.style.fontSize=(12+Math.random()*25)+'px';
+  h.style.animationDuration=(5+Math.random()*5)+'s';hearts.appendChild(h);
+  setTimeout(()=>h.remove(),10000);
+}
+setInterval(makeHeart,500);
+
+function unlock(){
+  const p=document.getElementById('password').value.trim().toLowerCase();
+  if(p==='yamin'||p==='sadika'||p==='yamin❤️sadika'||p==='yamin sadika'){
+    document.getElementById('lock').style.opacity='0';
+    setTimeout(()=>{document.getElementById('lock').style.display='none';document.getElementById('app').style.display='block';},800);
+  }else{
+    document.getElementById('wrong').textContent='Wrong password 😭 Hint: It starts with Y…';
+    document.getElementById('password').value='';
+  }
+}
+document.getElementById('password').addEventListener('keydown',e=>{if(e.key==='Enter')unlock()});
+
+function quiz(x){
+  document.getElementById('quizResult').innerHTML=x==='right'
+  ?'✅ CORRECT! Yamin cannot stay away from Sadika. Maximum 5 minutes before he returns with “Jaan…” 🥹❤️'
+  :'❌ WRONG! Nice try. Yamin is physically incapable of actually leaving. 😂❤️';
+}
+function sendNotif(){
+  document.getElementById('notifText').textContent='Jaan… 🥹❤️';
+  document.getElementById('notifResult').innerHTML='<b>🚨 YAMIN HEART RATE: 999 BPM 🚨</b><br>He is now smiling at his phone like an idiot. 😂❤️';
+  burst();
+}
+const roses=[
+'Yamin-er din-er shobcheye shundor notification holo tor naam. 📱❤️',
+'Tui ekta message dilei Yamin-er mood instantly repair hoye jay. 🥹',
+'Yamin-er moner VIP section permanently reserved for Sadika. 🔐❤️',
+'Rag korleo tui, oviman korleo tui… shobsheshe amar manush-o tui. 🫂',
+'Secret: Yamin future niye bhableo somehow tor mukh-ta age chole ashe. 💍🥹'
+];
+function rose(i){document.getElementById('roseMessage').textContent=roses[i];}
+function datePick(title,text){document.getElementById('dateResult').innerHTML='<b>'+title+'</b><br>'+text+'<br><br>Verdict: Yamin approves. As long as Sadika is there. ❤️'}
+function dua(){
+ document.getElementById('duaResult').textContent='Ameen ya Rabb. 🤲🏻 May Allah put barakah in what is good for both of you and guide you toward what is halal and best. 🤍';
+ burst();
+}
+function approve(){
+ document.getElementById('appResult').innerHTML='✅ APPLICATION ACCEPTED!<br>Yamin.exe has stopped working. Reason: Sadika said YES. 😭❤️';
+ burst();
+}
+function rejectApp(){
+ const b=document.getElementById('reject');
+ b.style.position='fixed';b.style.left=Math.random()*70+10+'%';b.style.top=Math.random()*70+10+'%';
+ document.getElementById('appResult').textContent='Nice try 😂 You cannot reject this application. The heart department has already approved it. ❤️';
+}
+function forever(type){
+ document.getElementById('finalResult').innerHTML=type==='yes'
+ ?'😭❤️ YAMIN.EXE HAS STOPPED WORKING.<br>Reason: Sadika said YES.<br><br><b>Forever Mode unlocked. In Sha Allah. 🤲🏻💍</b>'
+ :'🔓 <b>FOREVER MODE UNLOCKED.</b><br><br>Congratulations, Sadika. You are now officially Yamin’s favourite person… permanently. 🥹❤️‍🔥<br><br><b>One day, In Sha Allah, this love story becomes our Nikah story. 🤲🏻💍🤍</b>';
+ burst(); setTimeout(()=>burst(),300);setTimeout(()=>burst(),600);
+}
+function burst(){
+ for(let i=0;i<25;i++)setTimeout(makeHeart,i*30);
+}
+</script>
+</body>
+</html>
